@@ -39,9 +39,11 @@ function main(): void {
   const gameFiles = countFiles(join(outputDir, 'game'));
   const shots = readdirSync(join(outputDir, 'screenshots')).filter((f) => f.endsWith('.jpg')).length;
   console.log(`Four Seasons Garden build complete:`);
+  console.log(`  edition: v3 season-calendar build`);
   console.log(`  game files copied: ${gameFiles}`);
   console.log(`  screenshots copied: ${shots}`);
-  console.log(`  dossier.json: ${dossier.byteLength} bytes -> ${outputDir}`);
+  console.log(`  dossier.json: ${dossier.byteLength} bytes (${(dossier.byteLength / 1024).toFixed(1)} KiB) -> ${outputDir}`);
+  console.log(`  scenes: cover, rain, harvest, winter (seed 7)`);
 }
 
 try {

@@ -69,6 +69,14 @@ export const ACHIEVEMENTS = [
 
 export const LEVEL_XP = [0, 60, 140, 240, 360, 520];
 
+// One marquee day per season, marked with a star on the calendar grid.
+export const FESTIVALS = [
+  { day: 7, name: 'Blossom Fair', icon: '🌸' },
+  { day: 24, name: 'Summer Festival', icon: '🎉' },
+  { day: 38, name: 'Harvest Fair', icon: '🎃' },
+  { day: 56, name: 'Year Finale', icon: '🏆' },
+];
+
 export function cropById(id) { return CROPS.find((c) => c.id === id); }
 export function seasonOfDay(day) { return Math.min(SEASON_COUNT - 1, Math.floor((day - 1) / DAYS_PER_SEASON)); }
 export function dayInSeason(day) { return ((day - 1) % DAYS_PER_SEASON) + 1; }

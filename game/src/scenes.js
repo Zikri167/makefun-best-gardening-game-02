@@ -43,7 +43,7 @@ export function applyScene(state, name) {
     // Summer festival: lush mature garden, gardener watering.
     state.day = 24; state.coins = 286; state.xp = 150;
     state.weather = 'sunny'; state.forecast = ['sunny', 'cloudy', 'rain'];
-    state.upgrades = { bucket: true, scarecrow: true };
+    state.upgrades = { bucket: true, scarecrow: true, greenhouse: true };
     state.bucketMax = 12; state.bucket = 9; state.fertilizer = 4; state.spray = 7;
     state.seeds = { wheat: 2, carrot: 3, tomato: 4, potato: 2, corn: 3, strawberry: 2, pumpkin: 1, melon: 2 };
     const plan = [
@@ -53,6 +53,11 @@ export function applyScene(state, name) {
       ['wheat', 3], ['strawberry', 5], ['corn', 3], ['carrot', 3], ['potato', 4], ['tomato', 2],
     ];
     plan.forEach(([cropId, p], i) => plant(state, i, cropId, p, i % 3 === 0 ? 1 : 2, false));
+    // The open greenhouse carries its own living beds into the cover shot
+    plant(state, 24, 'tomato', 4, 2, false);
+    plant(state, 25, 'strawberry', 5, 2, false);
+    plant(state, 26, 'melon', 5, 2, false);
+    plant(state, 27, 'corn', 5, 2, false);
     fillBasket(state, { tomato: [3, 3], corn: [2], strawberry: [3] });
     setMarket(state, { tomato: [-2, -1, 0, 1, 0, 2, 3], corn: [0, 1, 1, 2, 1, 2, 2], melon: [1, 0, 1, 2, 3, 2, 3], strawberry: [2, 1, 2, 1, 2, 3, 2] });
     state.orders = [
@@ -60,14 +65,16 @@ export function applyScene(state, name) {
       { id: 22, cropId: 'corn', qty: 2, deadline: 26, bonus: 14, customer: 'Ben' },
       { id: 23, cropId: 'strawberry', qty: 2, deadline: 28, bonus: 20, customer: 'Nina' },
     ];
-    state.stats = { harvested: 18, earned: 240, ordersDone: 2, sprayed: 3, threeStar: 6, greenhouseHarvests: 0 };
+    state.stats = { harvested: 18, earned: 240, ordersDone: 2, sprayed: 3, threeStar: 6, greenhouseHarvests: 2 };
     state.seasonEarned = 96;
     state.achievements = { 'first-harvest': true, rich: true, 'three-star': true };
     state.selected = { kind: 'water' };
     const c = bedCenter(7);
-    state.avatar.x = c.x; state.avatar.y = c.y + 6; state.avatar.tx = c.x; state.avatar.ty = c.y + 6;
+    // Stand at the bed's left edge so the watering can pours onto the carrots
+    state.avatar.x = c.x - 28; state.avatar.y = c.y + 16; state.avatar.tx = c.x - 28; state.avatar.ty = c.y + 16;
+    state.avatar.facing = 1;
     state.avatar.action = 'water'; state.avatar.actionT = 30;
-    state.popups = [{ x: c.x, y: c.y - 34, text: '💧', color: '#bfe9ff', t: 6 }];
+    state.popups = [{ x: c.x + 36, y: c.y - 8, text: '💧', color: '#bfe9ff', t: 6 }];
     state.log = ['☀️ Summer festival! The garden is glowing.', '🧺 4 items in the basket — sell or fill an order.', '🚿 Watering the tomatoes for another 3-star harvest.'];
   } else if (name === 'rain') {
     // Spring rain: wet soil, pests on young crops, spray selected.
@@ -95,15 +102,17 @@ export function applyScene(state, name) {
     state.selected = { kind: 'spray' };
     state.cursorBed = 4;
     const c = bedCenter(4);
-    state.avatar.x = c.x; state.avatar.y = c.y + 8; state.avatar.tx = c.x; state.avatar.ty = c.y + 8;
+    // Spray bottle aimed at the infested tomato bed from its left edge
+    state.avatar.x = c.x - 26; state.avatar.y = c.y + 20; state.avatar.tx = c.x - 26; state.avatar.ty = c.y + 20;
+    state.avatar.facing = 1;
     state.avatar.action = 'spray'; state.avatar.actionT = 24;
-    state.popups = [{ x: c.x, y: c.y - 36, text: '🐛 pests!', color: '#ffcdd2', t: 4 }];
+    state.popups = [{ x: c.x + 34, y: c.y - 18, text: '🐛 pests!', color: '#ffcdd2', t: 4 }];
     state.log = ['🌧️ Spring rain waters every bed for free.', '🐛 Pests spotted on 4 beds — spray them!', '📈 Wheat is up today. Forecast: rain, cloudy, sunny.'];
   } else if (name === 'harvest') {
     // Autumn harvest rush: mature beds, harvest popups, orders + market.
     state.day = 38; state.coins = 342; state.xp = 210;
     state.weather = 'cloudy'; state.forecast = ['sunny', 'rain', 'frost'];
-    state.upgrades = { bucket: true, sprinkler: true, scarecrow: true };
+    state.upgrades = { bucket: true, sprinkler: true, scarecrow: true, greenhouse: true };
     state.bucketMax = 12; state.bucket = 8; state.fertilizer = 5; state.spray = 9;
     state.seeds = { wheat: 2, carrot: 2, tomato: 2, potato: 4, corn: 2, strawberry: 1, pumpkin: 4, melon: 1 };
     const plan = [
@@ -113,6 +122,11 @@ export function applyScene(state, name) {
       ['pumpkin', 6], ['wheat', 3], ['potato', 4], ['pumpkin', 6], ['corn', 4], ['potato', 2],
     ];
     plan.forEach(([cropId, p], i) => plant(state, i, cropId, p, i % 4 === 0 ? 1 : 2, false));
+    // Greenhouse beds join the harvest rush instead of sitting locked
+    plant(state, 24, 'pumpkin', 6, 2, false);
+    plant(state, 25, 'potato', 4, 2, false);
+    plant(state, 26, 'tomato', 3, 2, false);
+    plant(state, 27, 'strawberry', 5, 2, false);
     fillBasket(state, { pumpkin: [3, 3, 2], potato: [3, 2], corn: [3], tomato: [2] });
     setMarket(state, { pumpkin: [-2, -1, 0, 1, 2, 2, 3], potato: [0, 1, 1, 0, 1, 2, 2], tomato: [2, 1, 0, 1, 0, -1, 0], corn: [1, 1, 2, 1, 2, 2, 3] });
     state.selected = { kind: 'seed', cropId: 'pumpkin' };
@@ -121,16 +135,18 @@ export function applyScene(state, name) {
       { id: 42, cropId: 'potato', qty: 2, deadline: 41, bonus: 14, customer: 'Leo' },
       { id: 43, cropId: 'corn', qty: 3, deadline: 39, bonus: 18, customer: 'Sari' },
     ];
-    state.stats = { harvested: 34, earned: 390, ordersDone: 4, sprayed: 6, threeStar: 11, greenhouseHarvests: 0 };
+    state.stats = { harvested: 34, earned: 390, ordersDone: 4, sprayed: 6, threeStar: 11, greenhouseHarvests: 3 };
     state.seasonEarned = 164;
     state.achievements = { 'first-harvest': true, rich: true, 'three-star': true, orders: true, 'pest-buster': true };
     state.selected = { kind: 'harvest' };
     const c = bedCenter(8);
-    state.avatar.x = c.x; state.avatar.y = c.y + 6; state.avatar.tx = c.x; state.avatar.ty = c.y + 6;
+    // Basket in hand at the bed edge, harvest popups floating clear above
+    state.avatar.x = c.x - 26; state.avatar.y = c.y + 16; state.avatar.tx = c.x - 26; state.avatar.ty = c.y + 16;
+    state.avatar.facing = 1;
     state.avatar.action = 'harvest'; state.avatar.actionT = 26;
     state.popups = [
-      { x: c.x, y: c.y - 30, text: '+1 🎃 ⭐⭐⭐', color: '#ffe66d', t: 5 },
-      { x: bedCenter(20).x, y: bedCenter(20).y - 30, text: '+1 🥔 ⭐⭐', color: '#ffffff', t: 10 },
+      { x: c.x + 42, y: c.y - 52, text: '+1 🎃 ⭐⭐⭐', color: '#ffe66d', t: 5 },
+      { x: bedCenter(20).x + 40, y: bedCenter(20).y - 54, text: '+1 🥔 ⭐⭐', color: '#ffffff', t: 10 },
     ];
     state.log = ['🍂 Autumn harvest rush — 15 crops are mature!', '📋 Mia\'s pumpkin order is ready to deliver.', '💰 Basket holds 7 items. Pumpkin prices are peaking!'];
   } else if (name === 'winter') {
@@ -162,7 +178,8 @@ export function applyScene(state, name) {
     state.finished = true;
     state.screen = 'finale';
     const c = bedCenter(27);
-    state.avatar.x = c.x + 86; state.avatar.y = c.y + 18; state.avatar.tx = c.x + 86; state.avatar.ty = c.y + 18;
+    state.avatar.x = c.x + 92; state.avatar.y = c.y + 16; state.avatar.tx = c.x + 92; state.avatar.ty = c.y + 16;
+    state.avatar.facing = -1;
     state.log = ['❄️ Snow falls, but the greenhouse glows warm.', '🏆 The year is complete — final grade time!'];
   }
   return state;
